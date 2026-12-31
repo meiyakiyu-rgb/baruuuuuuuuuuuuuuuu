@@ -154,7 +154,7 @@ textarea{min-height:170px;resize:vertical}
   type="button"
   class="bear-access"
   onclick="go('p4')"
-  aria-label="Lewati pengiriman pesan (chat aku saja untuk pesannya) dan buka halaman penutup"
+  aria-label="Lewati pengiriman pesan dan buka halaman penutup"
 >
   <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
 
@@ -280,7 +280,7 @@ $('form').onsubmit = async e => {
     $('form').reset();
     setTimeout(() => go('p4'), 1500);
   } catch {
-    $('status').textContent = 'Belum terkirim otomatis. Coba lagi, atau kirim lewat Gmail.';
+    $('status').textContent = 'Belum terkirim otomatis. Coba lagi, kirim lewat Gmail, atau chat aku saja.';
     $('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL +
       '&su=' + encodeURIComponent('Balasan Tahun Baru dari ' + nama) +
       '&body=' + encodeURIComponent(pesan);
