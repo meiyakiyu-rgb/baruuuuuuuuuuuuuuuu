@@ -26,6 +26,44 @@ h2{font-family:'Playfair Display',serif;color:#ffe3a1;margin-bottom:14px}
 button,.btn{display:inline-block;margin-top:22px;padding:13px 28px;border:0;border-radius:50px;background:linear-gradient(135deg,#ffe29a,#f2b84b);color:#1a1640;font:500 1rem Poppins,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 6px 22px rgba(255,200,80,.35)}
 button:disabled{opacity:.6}
 .hidden{display:none!important}
+  
+/* Tombol beruang akses langsung */
+.bear-access {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 12px auto 0;
+  padding: 8px 16px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #ffe3a1;
+  cursor: pointer;
+}
+
+.bear-access svg {
+  width: 85px;
+  height: 85px;
+  animation: bearFloat 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,.3));
+}
+
+.bear-access span {
+  font-size: .72rem;
+  color: #ffe3a1;
+  letter-spacing: .5px;
+}
+
+.bear-access:hover svg {
+  transform: scale(1.12);
+}
+
+@keyframes bearFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
 .paper{background:#fbf3df;color:#3b2c25;border-radius:8px 22px 22px 8px;border-left:14px solid #8a4b3c;background-image:repeating-linear-gradient(transparent 0 33px,rgba(138,75,60,.18) 33px 34px)}
 .paper h2{color:#8a4b3c}
 .hand{font-family:'Playfair Display',cursive;font-size:0.9rem;line-height:32px}
@@ -107,8 +145,70 @@ textarea{min-height:170px;resize:vertical}
     <form id="form">
       <input id="nama" placeholder="Nama panggilanmu" required>
       <textarea id="pesan" placeholder="Sayangku, harapanku tahun ini..." required></textarea>
-      <button type="submit" id="send">Kirim Pesan</button>
-    </form>
+      
+<button type="submit" id="send">Kirim Pesan</button>
+</form>
+
+<!-- Tombol akses langsung ke halaman closing -->
+<button
+  type="button"
+  class="bear-access"
+  onclick="go('p4')"
+  aria-label="Lewati pengiriman pesan dan buka halaman penutup"
+>
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Telinga -->
+    <circle cx="34" cy="57" r="17" fill="#b98260"/>
+    <circle cx="86" cy="57" r="17" fill="#b98260"/>
+
+    <!-- Wajah beruang -->
+    <circle cx="60" cy="69" r="39" fill="#d9ad86"/>
+
+    <!-- Bagian dalam telinga -->
+    <circle cx="34" cy="57" r="8" fill="#f1c9a9"/>
+    <circle cx="86" cy="57" r="8" fill="#f1c9a9"/>
+
+    <!-- Topi tidur -->
+    <path d="M27 45 Q30 10 65 19 Q83 22 91 45 Z"
+          fill="#283b76"/>
+
+    <path d="M65 19 Q91 13 91 4 Q107 10 94 24"
+          fill="#283b76"/>
+
+    <!-- Bintang pada topi -->
+    <path d="M48 27 L51 34 L58 35 L52 40 L54 47 L48 43 L42 47 L44 40 L38 35 L45 34 Z"
+          fill="#ffdf78"/>
+
+    <path d="M72 25 L74 30 L79 31 L75 35 L76 40 L72 37 L68 40 L69 35 L65 31 L70 30 Z"
+          fill="#ffdf78"/>
+
+    <!-- Mata mengantuk -->
+    <path d="M43 69 Q49 75 55 69"
+          stroke="#49342b" stroke-width="3"
+          fill="none" stroke-linecap="round"/>
+
+    <path d="M65 69 Q71 75 77 69"
+          stroke="#49342b" stroke-width="3"
+          fill="none" stroke-linecap="round"/>
+
+    <!-- Hidung -->
+    <ellipse cx="60" cy="81" rx="5" ry="4" fill="#684638"/>
+
+    <!-- Pipi -->
+    <ellipse cx="36" cy="81" rx="8" ry="5" fill="#ed9d98" opacity=".65"/>
+    <ellipse cx="84" cy="81" rx="8" ry="5" fill="#ed9d98" opacity=".65"/>
+
+    <!-- Mulut -->
+    <path d="M60 84 Q55 92 49 87 M60 84 Q65 92 71 87"
+          stroke="#684638" stroke-width="2"
+          fill="none" stroke-linecap="round"/>
+
+  </svg>
+
+  <span>psst... klik beruangnya ♡</span>
+</button>
+
     <p id="status" aria-live="polite"></p>
     <a id="gmail" class="btn hidden" target="_blank" rel="noopener">Kirim lewat Gmail</a>
     <button id="next" class="hidden" onclick="go('p4')">Lanjut →</button>
